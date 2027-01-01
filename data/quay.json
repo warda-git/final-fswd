@@ -1,0 +1,1 @@
+{"title":"Paper Quay","letters":["WRIT","VOID","SEAL","FERRY"],"rules":["R1:SEAL <- WRIT & !VOID","R2:SEAL <- FERRY","R3:FERRY <- SEAL","R4:WRIT <- TRUE"],"starts":["0000","1000"],"required":["SEAL"],"forbidden":["VOID"],"alarm":["VOID","FERRY"],"permits":[]}

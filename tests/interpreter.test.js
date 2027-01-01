@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {parseCharter,requestedWord,analyse,canonicalCharter} from '../shared/interpreter.js';
+const sample={title:'Test',letters:['A','B','C'],rules:['R1:A <- TRUE','R2:B <- A','R3:C <- !B'],starts:['000'],required:['A'],forbidden:[],alarm:['A'],permits:[]};
+test('parses a valid charter',()=>assert.equal(parseCharter(sample).letters.length,3));
+test('rejects unknown rule letters',()=>assert.throws(()=>parseCharter({...sample,rules:['R1:A <- Z']}),/invalid rules/i));
+test('rejects duplicate identifiers',()=>assert.throws(()=>parseCharter({...sample,rules:['R1:A <- TRUE','R1:B <- A']}),/invalid rules/i));
+test('evaluates unconditional and dependent rules',()=>assert.equal(requestedWord(parseCharter(sample),'000'),'101'));
+test('finds fixed registers',()=>{const a=analyse(parseCharter(sample));assert.ok(a.fixed.includes('110'));});
+test('canonical order sorts rule identifiers',()=>{const c=parseCharter({...sample,rules:['R3:C <- !B','R1:A <- TRUE','R2:B <- A']});assert.deepEqual(canonicalCharter(c).rules,['R1:A <- TRUE','R2:B <- A','R3:C <- !B']);});
+test('retains declared letter order',()=>assert.deepEqual(parseCharter(sample).letters,['A','B','C']));
+test('classifies a no-rule letter as absent',()=>{const c=parseCharter({...sample,rules:['R1:A <- TRUE']});assert.equal(requestedWord(c,'111'),'100');});

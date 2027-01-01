@@ -1,0 +1,1 @@
+{"compilerOptions":{"module":"NodeNext","moduleResolution":"NodeNext","declaration":true,"removeComments":true,"emitDecoratorMetadata":true,"experimentalDecorators":true,"target":"ES2021","sourceMap":true,"outDir":"./dist","incremental":true,"skipLibCheck":true,"strict":false,"esModuleInterop":true,"allowJs":true},"include":["src/**/*","../shared/interpreter.js"]}

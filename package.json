@@ -1,0 +1,1 @@
+{"name":"postmark-office-of-tomorrow","version":"1.0.0","private":true,"type":"module","scripts":{"dev:frontend":"npm --prefix frontend run dev","dev:backend":"npm --prefix backend run start:dev","test":"node --test tests/*.test.js","build:frontend":"npm --prefix frontend run build"},"engines":{"node":">=20"}}

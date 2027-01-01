@@ -1,0 +1,1 @@
+{"title":"Mirror Office","letters":["NOTICE","CANCEL","ACK"],"rules":["M1:NOTICE <- !CANCEL","M2:CANCEL <- ACK","M3:ACK <- CANCEL"],"starts":["100","000"],"required":[],"forbidden":[],"alarm":["NOTICE","CANCEL"],"permits":[]}
