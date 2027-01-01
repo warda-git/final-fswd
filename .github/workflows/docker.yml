@@ -1,0 +1,73 @@
+
+name: Postmark Docker CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Test and Build Application
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install and build frontend
+        run: |
+          npm ci --prefix frontend
+          npm run build --prefix frontend
+
+      - name: Install and build backend
+        run: |
+          npm ci --prefix backend
+          npm run build --prefix backend
+
+      - name: Run automated tests
+        run: node --test tests/*.test.js
+
+  docker:
+    name: Check Docker Services
+    runs-on: ubuntu-latest
+    needs: test
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate Docker Compose
+        run: docker compose config
+
+      - name: Pull Docker images
+        run: docker compose pull
+
+      - name: Start Docker services
+        run: docker compose up -d
+
+      - name: Check PostgreSQL
+        run: |
+          for i in {1..30}; do
+            if docker compose exec -T postgres pg_isready -U postmark; then
+              exit 0
+            fi
+            sleep 2
+          done
+          exit 1
+
+      - name: Check Redis
+        run: docker compose exec -T redis redis-cli ping
+
+      - name: Stop Docker services
+        if: always()
+        run: docker compose down -v
